@@ -1,0 +1,48 @@
+# Environment files
+.env
+
+# Local data (should be in /opt/mindustry/data/)
+data/
+*.msav
+*.bin
+settings.log
+
+# Backup files
+backup-*.tar.gz
+*.backup
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Docker
+.dockerignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log

@@ -1,0 +1,25 @@
+# Casual Mode Preset
+# Copy this to /opt/mindustry/data/config/presets/casual-mode.patch.json
+
+{
+  "name": "Casual Mode",
+  "description": "Relaxed gameplay: easier enemies, more resources",
+  "patches": [
+    {
+      "type": "block",
+      "block": "core",
+      "health": 8000
+    },
+    {
+      "type": "unit",
+      "unit": "flare",
+      "health": 80,
+      "speed": 1.1
+    },
+    {
+      "type": "block",
+      "block": "duo",
+      "reload": 1.2
+    }
+  ]
+}

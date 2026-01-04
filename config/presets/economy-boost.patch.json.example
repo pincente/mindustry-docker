@@ -1,0 +1,24 @@
+# Economy Boost Preset
+# Copy this to /opt/mindustry/data/config/presets/economy-boost.patch.json
+
+{
+  "name": "Economy Boost",
+  "description": "Faster production and research",
+  "patches": [
+    {
+      "type": "block",
+      "block": "drill",
+      "drillTime": 0.7
+    },
+    {
+      "type": "block",
+      "block": "pump",
+      "pumpAmount": 1.5
+    },
+    {
+      "type": "block",
+      "block": "constructor",
+      "constructTime": 0.6
+    }
+  ]
+}

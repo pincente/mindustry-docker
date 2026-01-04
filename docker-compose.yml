@@ -1,0 +1,40 @@
+services:
+  mindustry:
+    build:
+      context: .
+      args:
+        MINDUSTRY_VERSION: ${MINDUSTRY_VERSION:-v154.3}
+    image: mindustry-server:latest
+    container_name: ${CONTAINER_NAME:-mindustry}
+    restart: ${AUTO_RESTART:-unless-stopped}
+    command: ["host"]
+    tty: true
+    stdin_open: true
+    ports:
+      - "${LAN_IP:-192.168.1.100}:6567:6567/tcp"
+      - "${LAN_IP:-192.168.1.100}:6567:6567/udp"
+    volumes:
+      - /opt/mindustry/data:/data
+    healthcheck:
+      test: ["CMD", "sh", "-c", "netstat -an | grep 6567 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          cpus: '${CPU_LIMIT:-0.5}'
+          memory: ${MEMORY_LIMIT:-512M}
+        reservations:
+          cpus: '0.1'
+          memory: 128M
+    labels:
+      - "com.mindustry.description=Lan-only Mindustry dedicated server"
+      - "com.mindustry.version=${MINDUSTRY_VERSION:-v154.3}"
+      - "com.mindustry.managed-by=docker-compose"
+    environment:
+      - SERVER_NAME=${SERVER_NAME:-Mindustry Server}
+      - MAX_PLAYERS=${MAX_PLAYERS:-32}
+      - SERVER_PASSWORD=${SERVER_PASSWORD:-}
+      - MAP_NAME=${MAP_NAME:-Ancient Caldera}
